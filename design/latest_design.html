@@ -1,289 +1,299 @@
 <!DOCTYPE html>
-<html class="dark"><head>
+
+<html class="dark" lang="en"><head>
 <meta charset="utf-8"/>
-<title>Warp: Minimalist Monochrome Edition</title>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
 <script id="tailwind-config">
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          colors: {
-            "primary": "#ff4d00","background-light": "#ffffff",
-            "background-dark": "#0a0a0a",
-            "surface": "#121212",
-            "surface-light": "#262626",
-            "border-color": "#404040",
-            "text-main": "#ffffff",
-            "text-muted": "#a3a3a3",
-            "tag-q": "#ffffff",
-            "tag-b": "#e5e5e5",
-            "tag-i": "#d4d4d4"
-          },
-          fontFamily: {
-            "display": ["Archivo", "sans-serif"],
-            "mono": ["monospace"]
-          },
-          borderRadius: {"DEFAULT": "0px", "lg": "0px", "xl": "0px", "full": "9999px"},
-          boxShadow: {
-            'sharp': '4px 4px 0px 0px rgba(255, 255, 255, 0.1)',
-            'sharp-primary': '4px 4px 0px 0px rgba(255, 77, 0, 0.4)',
-          }
-        },
-      },
-    }
-  </script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#13ec5b",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#0a0f0b",
+                        "terminal-black": "#0c0c0c",
+                        "panel-dark": "#161d18",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "mono": ["JetBrains Mono", "monospace"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
 <style>
-    body { font-family: 'Archivo', sans-serif; }.pattern-dots {
-        background-image: radial-gradient(#666 1px, transparent 1px);
-        background-size: 4px 4px;
-    }
-    .pattern-lines {
-        background: repeating-linear-gradient(
-          45deg,
-          transparent,
-          transparent 2px,
-          #333 2px,
-          #333 4px
-        );
-    }
-    .pattern-grid {
-        background-image: linear-gradient(#333 1px, transparent 1px), linear-gradient(90deg, #333 1px, transparent 1px);
-        background-size: 8px 8px;
-    }
-  </style>
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .mono-text {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .retro-border {
+            border: 1px solid rgba(19, 236, 91, 0.2);
+        }
+        .retro-border-active {
+            border: 1px solid #13ec5b;
+            box-shadow: 0 0 10px rgba(19, 236, 91, 0.3);
+        }
+    </style>
+<title>Terminal Theme Configuration</title>
 </head>
-<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-text-main font-display min-h-screen flex flex-col overflow-hidden selection:bg-primary selection:text-white">
-<header class="flex items-center justify-between border-b-2 border-white px-6 py-4 shrink-0 bg-background-dark z-10">
-<div class="flex items-center gap-4 text-white">
-<div class="size-8 bg-white text-black flex items-center justify-center font-black text-xl">
-        W
-      </div>
-<h2 class="text-xl font-black uppercase tracking-widest">Warp Logger</h2>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+<header class="flex items-center justify-between border-b border-primary/20 px-6 py-3 bg-panel-dark">
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-3 text-primary">
+<span class="material-symbols-outlined text-3xl">terminal</span>
+<h2 class="text-xl font-bold tracking-tight mono-text uppercase">System_Config</h2>
 </div>
-<div class="flex flex-1 justify-end gap-8 items-center">
-<nav class="flex items-center gap-8 hidden md:flex uppercase tracking-widest text-xs font-bold">
-<a class="text-text-muted hover:text-white transition-colors hover:underline decoration-2 underline-offset-4" href="#">Dashboard</a>
-<a class="text-white border-b-2 border-primary pb-1" href="#">Logger</a>
-<a class="text-text-muted hover:text-white transition-colors hover:underline decoration-2 underline-offset-4" href="#">Projects</a>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-slate-400 hover:text-primary text-sm font-medium transition-colors mono-text" href="#">/DOCS</a>
+<a class="text-slate-400 hover:text-primary text-sm font-medium transition-colors mono-text" href="#">/COMMUNITY</a>
+<a class="text-slate-400 hover:text-primary text-sm font-medium transition-colors mono-text" href="#">/SUPPORT</a>
 </nav>
-<button class="flex items-center justify-center h-10 px-6 bg-white text-black text-xs font-black uppercase tracking-wider hover:bg-primary hover:text-white transition-colors gap-2 border border-white">
-<span class="material-symbols-outlined text-sm">download</span>
-<span>Export CSV</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-primary/60 text-lg">search</span>
+<input class="bg-terminal-black border border-primary/20 rounded pl-10 pr-4 py-1.5 text-sm mono-text focus:ring-1 focus:ring-primary focus:border-primary outline-none text-primary placeholder:text-primary/30 w-64" placeholder="grep settings..." type="text"/>
+</div>
+<button class="p-2 text-primary/80 hover:text-primary hover:bg-primary/10 rounded">
+<span class="material-symbols-outlined">notifications</span>
 </button>
-<div class="size-10 bg-surface-light flex items-center justify-center text-white text-xs font-bold border border-border-color">
-        JD
-      </div>
+<div class="h-8 w-8 rounded bg-primary/20 border border-primary/40 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-xl">person</span>
+</div>
 </div>
 </header>
-<main class="flex-1 flex flex-col md:flex-row overflow-hidden">
-<aside class="w-full md:w-72 border-r border-border-color bg-background-dark flex flex-col shrink-0 overflow-y-auto">
-<div class="p-6 border-b border-border-color">
-<h3 class="text-xs font-black uppercase tracking-widest text-white mb-6 flex items-center gap-2">
-<span class="material-symbols-outlined text-[18px]">local_offer</span>
-          Tag Schema
-        </h3>
-<div class="flex flex-col gap-4">
-<div class="flex items-center justify-between group cursor-pointer p-3 border border-border-color hover:border-white transition-colors bg-surface">
-<div class="flex items-center gap-4 w-full">
-<div class="flex items-center justify-center size-8 border-2 border-white bg-transparent text-white font-black text-sm">Q</div>
-<div class="flex flex-col">
-<span class="text-sm font-bold text-white uppercase tracking-wide">Quote</span>
-<span class="text-[10px] text-text-muted">Solid Border</span>
+<div class="flex flex-1 overflow-hidden">
+<aside class="w-64 border-r border-primary/10 bg-panel-dark hidden lg:flex flex-col p-4">
+<div class="mb-8">
+<p class="text-primary/40 text-[10px] font-bold uppercase tracking-widest mb-4 mono-text">Main_Navigation</p>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded text-slate-400 hover:text-primary hover:bg-primary/5 transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">settings</span>
+<span class="mono-text text-sm font-medium">General</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded bg-primary/10 text-primary border border-primary/20 group" href="#">
+<span class="material-symbols-outlined">palette</span>
+<span class="mono-text text-sm font-medium">Theme_UI</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-slate-400 hover:text-primary hover:bg-primary/5 transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">match_case</span>
+<span class="mono-text text-sm font-medium">Typography</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-slate-400 hover:text-primary hover:bg-primary/5 transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">code</span>
+<span class="mono-text text-sm font-medium">Advanced</span>
+</a>
+</nav>
 </div>
+<div class="mt-auto p-4 bg-terminal-black rounded border border-primary/10">
+<div class="flex items-center justify-between mb-2">
+<span class="text-[10px] mono-text text-primary/40">CPU_LOAD</span>
+<span class="text-[10px] mono-text text-primary">12%</span>
 </div>
+<div class="w-full bg-primary/10 h-1 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[12%]"></div>
 </div>
-<div class="flex items-center justify-between group cursor-pointer p-3 border border-border-color hover:border-white transition-colors bg-surface">
-<div class="flex items-center gap-4 w-full">
-<div class="flex items-center justify-center size-8 border-2 border-dashed border-white text-white font-black text-sm">B</div>
-<div class="flex flex-col">
-<span class="text-sm font-bold text-white uppercase tracking-wide">B-Roll</span>
-<span class="text-[10px] text-text-muted">Dashed Border</span>
-</div>
-</div>
-</div>
-<div class="flex items-center justify-between group cursor-pointer p-3 border border-border-color hover:border-white transition-colors bg-surface">
-<div class="flex items-center gap-4 w-full">
-<div class="flex items-center justify-center size-8 border-2 border-dotted border-white text-white font-black text-sm">I</div>
-<div class="flex flex-col">
-<span class="text-sm font-bold text-white uppercase tracking-wide">Insight</span>
-<span class="text-[10px] text-text-muted">Dotted Border</span>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="p-6 flex-1">
-<h3 class="text-xs font-black uppercase tracking-widest text-white mb-6 flex items-center gap-2">
-<span class="material-symbols-outlined text-[18px]">settings</span>
-          Quick Settings
-        </h3>
-<label class="flex items-center gap-4 py-3 cursor-pointer group border-b border-border-color">
-<div class="relative flex items-center">
-<input checked="" class="sr-only peer" type="checkbox"/>
-<div class="w-10 h-5 bg-surface-light border border-border-color peer-focus:outline-none peer peer-checked:after:translate-x-full peer-checked:after:border-black after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-text-muted after:border-gray-300 after:border after:h-4 after:w-4 after:transition-all peer-checked:bg-primary peer-checked:after:bg-black peer-checked:border-primary"></div>
-</div>
-<span class="text-xs font-bold uppercase tracking-wide text-text-muted group-hover:text-white transition-colors">Auto-pause on tag</span>
-</label>
-<label class="flex items-center gap-4 py-3 cursor-pointer group border-b border-border-color">
-<div class="relative flex items-center">
-<input class="sr-only peer" type="checkbox"/>
-<div class="w-10 h-5 bg-surface-light border border-border-color peer-focus:outline-none peer peer-checked:after:translate-x-full peer-checked:after:border-black after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-text-muted after:border-gray-300 after:border after:h-4 after:w-4 after:transition-all peer-checked:bg-primary peer-checked:after:bg-black peer-checked:border-primary"></div>
-</div>
-<span class="text-xs font-bold uppercase tracking-wide text-text-muted group-hover:text-white transition-colors">Snap to grid</span>
-</label>
 </div>
 </aside>
-<section class="flex-1 flex flex-col min-w-0 bg-background-dark overflow-hidden relative border-r border-border-color">
-<div class="flex-1 p-8 flex flex-col items-center justify-center min-h-[400px] bg-[#050505]">
-<div class="relative w-full max-w-5xl aspect-video bg-black border-2 border-white shadow-sharp group">
-<div class="absolute inset-0 bg-cover bg-center grayscale contrast-125" data-alt="Cinematic shot of a city street at dusk" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCDJiycr77lWOWeUijZRI6mEoDAa2ec2mp-YtLOSxZia2cQg1FrUPYiiBWTVa50nR9kQAQXnp0TmUekp0GcGmvyU1c2l6mc3AXTSVjIgGO3kuILUZ2SpJ7qRrIftlkoN7jJvqYAlOduIJfshrOysaOwGzranIoMkuoRM4OD1yyze8lchQwWsNGNS3xpLsPax_VNpnx6XsSOpSVhW7wOHZTQ5rJIrsupVp4u6X-UzfJtYfrYifHXrSEiFcICacaTsaVaa2ZNa69arkE');"></div>
-<div class="absolute inset-0 flex items-center justify-center bg-black/0 group-hover:bg-black/20 transition-colors duration-300">
-<button class="flex items-center justify-center size-20 bg-primary text-black hover:bg-white hover:text-black transition-all border-2 border-black shadow-sharp">
-<span class="material-symbols-outlined text-5xl ml-1">play_arrow</span>
+<main class="flex-1 overflow-y-auto bg-terminal-black p-6 lg:p-10">
+<div class="max-w-5xl mx-auto">
+<header class="mb-10">
+<div class="flex items-center gap-2 text-primary/50 text-xs mono-text mb-2">
+<span>root</span>
+<span>/</span>
+<span>settings</span>
+<span>/</span>
+<span class="text-primary">theme_config</span>
+</div>
+<h1 class="text-4xl font-bold text-slate-100 mono-text mb-2 uppercase tracking-tighter">Theme Settings</h1>
+<p class="text-slate-400 max-w-2xl">Modify the visual parameters of your development workspace. Changes are applied in real-time to the active session buffer.</p>
+</header>
+<section class="grid grid-cols-1 xl:grid-cols-12 gap-10">
+<div class="xl:col-span-7 space-y-12">
+<div>
+<h3 class="text-primary font-bold mono-text text-sm uppercase mb-6 flex items-center gap-2">
+<span class="w-2 h-4 bg-primary inline-block"></span>
+                                [01] Choose Preset
+                            </h3>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+<div class="retro-border-active bg-primary/5 p-4 cursor-pointer hover:bg-primary/10 transition-colors">
+<div class="h-20 bg-terminal-black border border-primary/30 rounded mb-3 flex flex-col p-2 gap-1">
+<div class="w-1/2 h-1 bg-primary/40 rounded"></div>
+<div class="w-3/4 h-1 bg-primary/20 rounded"></div>
+<div class="w-1/4 h-1 bg-primary/60 rounded"></div>
+</div>
+<p class="text-sm font-bold mono-text text-primary uppercase">Matrix Green</p>
+<p class="text-[10px] text-primary/60 mono-text">Default Protocol</p>
+</div>
+<div class="retro-border bg-slate-800/20 p-4 cursor-pointer hover:border-primary/40 transition-colors">
+<div class="h-20 bg-[#272822] border border-white/10 rounded mb-3 flex flex-col p-2 gap-1">
+<div class="w-1/2 h-1 bg-[#F92672] rounded"></div>
+<div class="w-3/4 h-1 bg-[#A6E22E] rounded"></div>
+<div class="w-1/4 h-1 bg-[#66D9EF] rounded"></div>
+</div>
+<p class="text-sm font-bold mono-text text-slate-300 uppercase">Monokai</p>
+<p class="text-[10px] text-slate-500 mono-text">Vibrant Syntax</p>
+</div>
+<div class="retro-border bg-slate-800/20 p-4 cursor-pointer hover:border-amber-500/40 transition-colors group">
+<div class="h-20 bg-[#1a1005] border border-amber-500/20 rounded mb-3 flex flex-col p-2 gap-1">
+<div class="w-1/2 h-1 bg-amber-500/40 rounded"></div>
+<div class="w-3/4 h-1 bg-amber-500/20 rounded"></div>
+<div class="w-1/4 h-1 bg-amber-500/60 rounded"></div>
+</div>
+<p class="text-sm font-bold mono-text text-slate-300 group-hover:text-amber-500 uppercase">Amber Classic</p>
+<p class="text-[10px] text-slate-500 mono-text">Phosphor CRT</p>
+</div>
+</div>
+</div>
+<div>
+<h3 class="text-primary font-bold mono-text text-sm uppercase mb-6 flex items-center gap-2">
+<span class="w-2 h-4 bg-primary inline-block"></span>
+                                [02] Customize Colors
+                            </h3>
+<div class="space-y-6">
+<div class="flex items-center justify-between p-4 bg-panel-dark/50 border-l-2 border-primary">
+<div>
+<p class="mono-text text-sm text-slate-200">Main Background</p>
+<p class="text-xs text-slate-500 mono-text">Primary frame surface color</p>
+</div>
+<div class="flex items-center gap-3">
+<span class="mono-text text-xs text-primary">#0C0C0C</span>
+<div class="w-10 h-10 bg-terminal-black border border-primary/20 rounded cursor-pointer"></div>
+</div>
+</div>
+<div class="flex items-center justify-between p-4 bg-panel-dark/50 border-l-2 border-primary/20">
+<div>
+<p class="mono-text text-sm text-slate-200">Primary Accent</p>
+<p class="text-xs text-slate-500 mono-text">Text and interactive elements</p>
+</div>
+<div class="flex items-center gap-3">
+<span class="mono-text text-xs text-primary">#13EC5B</span>
+<div class="w-10 h-10 bg-primary border border-primary/20 rounded cursor-pointer"></div>
+</div>
+</div>
+<div class="flex items-center justify-between p-4 bg-panel-dark/50 border-l-2 border-primary/20">
+<div>
+<p class="mono-text text-sm text-slate-200">Cursor Type</p>
+<p class="text-xs text-slate-500 mono-text">Active position indicator style</p>
+</div>
+<div class="flex gap-2">
+<button class="px-3 py-1 bg-primary text-terminal-black mono-text text-xs font-bold rounded">BLOCK</button>
+<button class="px-3 py-1 bg-primary/10 text-primary border border-primary/20 mono-text text-xs rounded">LINE</button>
+<button class="px-3 py-1 bg-primary/10 text-primary border border-primary/20 mono-text text-xs rounded">UNDER</button>
+</div>
+</div>
+</div>
+</div>
+<div>
+<h3 class="text-primary font-bold mono-text text-sm uppercase mb-6 flex items-center gap-2">
+<span class="w-2 h-4 bg-primary inline-block"></span>
+                                [03] Behavioral Parameters
+                            </h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+<div class="flex items-center justify-between">
+<span class="mono-text text-sm text-slate-300">Scanline Overlay</span>
+<button class="w-12 h-6 bg-primary/20 rounded-full relative p-1 transition-colors">
+<div class="absolute right-1 top-1 w-4 h-4 bg-primary rounded-full"></div>
 </button>
 </div>
-<div class="absolute inset-x-0 bottom-0 bg-black pt-4 pb-4 px-6 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col gap-3 border-t-2 border-white">
-<div class="flex h-4 items-center w-full cursor-pointer bg-surface-light border border-white relative group/timeline">
-<div class="h-full w-[35%] bg-primary relative">
-<div class="absolute -right-2 top-1/2 -translate-y-1/2 size-4 bg-white border-2 border-black transform scale-0 group-hover/timeline:scale-100 transition-transform"></div>
+<div class="flex items-center justify-between">
+<span class="mono-text text-sm text-slate-300">CRT Bloom Effect</span>
+<button class="w-12 h-6 bg-slate-800 rounded-full relative p-1 transition-colors">
+<div class="absolute left-1 top-1 w-4 h-4 bg-slate-400 rounded-full"></div>
+</button>
+</div>
+<div class="flex flex-col gap-3 col-span-full">
+<div class="flex justify-between">
+<span class="mono-text text-sm text-slate-300">Opacity Level</span>
+<span class="mono-text text-sm text-primary">85%</span>
+</div>
+<input class="w-full accent-primary bg-slate-800 h-1 rounded-lg appearance-none cursor-pointer" type="range"/>
 </div>
 </div>
-<div class="flex items-center justify-between text-white font-mono text-xs tracking-wider font-bold">
-<span class="bg-white text-black px-2 py-0.5">00:01:23:14</span>
-<div class="flex items-center gap-6">
-<button class="hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]">volume_up</span></button>
-<button class="hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]">settings</span></button>
-<button class="hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]">fullscreen</span></button>
-</div>
-<span class="text-text-muted">00:04:12:20</span>
 </div>
 </div>
+<div class="xl:col-span-5">
+<div class="sticky top-6">
+<h3 class="text-primary font-bold mono-text text-sm uppercase mb-6 flex items-center gap-2">
+<span class="w-2 h-4 bg-primary inline-block"></span>
+                                LIVE_PREVIEW.SH
+                            </h3>
+<div class="bg-panel-dark rounded-lg overflow-hidden border border-primary/20 shadow-2xl">
+<div class="bg-slate-800/50 px-4 py-2 flex items-center justify-between border-b border-primary/10">
+<div class="flex gap-2">
+<div class="w-3 h-3 rounded-full bg-red-500/40"></div>
+<div class="w-3 h-3 rounded-full bg-amber-500/40"></div>
+<div class="w-3 h-3 rounded-full bg-primary/40"></div>
 </div>
-<div class="mt-8 flex items-center gap-4 bg-black px-8 py-3 border-2 border-white shadow-sharp">
-<button class="text-white hover:text-primary transition-colors" title="Jump Back 10s"><span class="material-symbols-outlined text-3xl">replay_10</span></button>
-<button class="text-white hover:text-primary transition-colors" title="Previous Marker"><span class="material-symbols-outlined text-3xl">skip_previous</span></button>
-<button class="flex items-center justify-center size-12 bg-white text-black hover:bg-primary hover:text-white transition-colors border-2 border-black" title="Play/Pause"><span class="material-symbols-outlined text-3xl">play_arrow</span></button>
-<button class="text-white hover:text-primary transition-colors" title="Next Marker"><span class="material-symbols-outlined text-3xl">skip_next</span></button>
-<button class="text-white hover:text-primary transition-colors" title="Jump Forward 10s"><span class="material-symbols-outlined text-3xl">forward_10</span></button>
+<span class="text-[10px] mono-text text-slate-500">ssh --admin@terminal-cloud</span>
+<span class="material-symbols-outlined text-sm text-slate-500">add</span>
 </div>
+<div class="p-6 bg-terminal-black min-h-[400px] mono-text text-sm leading-relaxed overflow-hidden relative">
+<div class="absolute inset-0 pointer-events-none opacity-[0.03] overflow-hidden" style="background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06)); background-size: 100% 4px, 3px 100%;"></div>
+<div class="space-y-1">
+<p class="text-primary/60">Last login: Wed Oct 25 14:02:11 on ttys001</p>
+<p class="text-primary flex items-center gap-2">
+<span>root@nebula:~$</span>
+<span class="text-slate-100">ls -la</span>
+</p>
+<div class="grid grid-cols-4 gap-2 py-2">
+<span class="text-primary">drwxr-xr-x</span>
+<span class="text-slate-400">admin</span>
+<span class="text-slate-500">4096</span>
+<span class="text-slate-300">.config</span>
+<span class="text-primary">drwxr-xr-x</span>
+<span class="text-slate-400">admin</span>
+<span class="text-slate-500">1024</span>
+<span class="text-slate-300">.ssh</span>
+<span class="text-primary">-rw-r--r--</span>
+<span class="text-slate-400">admin</span>
+<span class="text-slate-500">512</span>
+<span class="text-slate-100 underline underline-offset-4 decoration-primary/40">theme.json</span>
 </div>
-<div class="h-72 border-t-2 border-white bg-[#0f0f0f] flex flex-col shrink-0 relative overflow-hidden">
-<div class="absolute top-0 bottom-0 left-[35%] w-0.5 bg-primary z-30 pointer-events-none mix-blend-screen">
-<div class="absolute top-0 -left-2 w-0 h-0 border-l-[8px] border-l-transparent border-r-[8px] border-r-transparent border-t-[10px] border-t-primary"></div>
-</div>
-<div class="h-10 border-b border-border-color flex items-end px-4 relative overflow-hidden bg-surface">
-<div class="absolute inset-0 flex items-end pl-[35%] gap-[50px] text-[10px] font-mono text-text-muted select-none">
-<div class="relative h-full flex flex-col justify-end pb-1 w-0"><div class="h-3 w-px bg-white absolute bottom-0"></div><span class="absolute bottom-4 -translate-x-1/2 font-bold text-white">01:20</span></div>
-<div class="relative h-full flex flex-col justify-end pb-1 w-0"><div class="h-1.5 w-px bg-border-color absolute bottom-0"></div></div>
-<div class="relative h-full flex flex-col justify-end pb-1 w-0"><div class="h-1.5 w-px bg-border-color absolute bottom-0"></div></div>
-<div class="relative h-full flex flex-col justify-end pb-1 w-0"><div class="h-1.5 w-px bg-border-color absolute bottom-0"></div></div>
-<div class="relative h-full flex flex-col justify-end pb-1 w-0"><div class="h-1.5 w-px bg-border-color absolute bottom-0"></div></div>
-<div class="relative h-full flex flex-col justify-end pb-1 w-0"><div class="h-3 w-px bg-white absolute bottom-0"></div><span class="absolute bottom-4 -translate-x-1/2 font-bold text-white">01:23</span></div>
-<div class="relative h-full flex flex-col justify-end pb-1 w-0"><div class="h-1.5 w-px bg-border-color absolute bottom-0"></div></div>
-<div class="relative h-full flex flex-col justify-end pb-1 w-0"><div class="h-1.5 w-px bg-border-color absolute bottom-0"></div></div>
-<div class="relative h-full flex flex-col justify-end pb-1 w-0"><div class="h-1.5 w-px bg-border-color absolute bottom-0"></div></div>
-<div class="relative h-full flex flex-col justify-end pb-1 w-0"><div class="h-1.5 w-px bg-border-color absolute bottom-0"></div></div>
-<div class="relative h-full flex flex-col justify-end pb-1 w-0"><div class="h-3 w-px bg-white absolute bottom-0"></div><span class="absolute bottom-4 -translate-x-1/2 font-bold text-white">01:26</span></div>
-</div>
-</div>
-<div class="flex-1 flex flex-col relative overflow-hidden bg-[linear-gradient(to_right,#333_1px,transparent_1px)] bg-[size:50px_100%]">
-<div class="flex-1 border-b border-border-color relative flex items-center hover:bg-surface-light transition-colors group bg-surface">
-<div class="absolute left-0 top-0 bottom-0 w-12 bg-black flex items-center justify-center border-r border-border-color z-10 shrink-0">
-<span class="text-white font-black text-sm">Q</span>
-</div>
-<div class="absolute h-10 bg-black border-2 border-white flex items-center px-3 left-[20%] w-[12%] cursor-pointer hover:bg-surface-light transition-colors">
-<span class="text-[10px] font-mono text-white truncate pointer-events-none uppercase font-bold tracking-wider">Early Life</span>
-</div>
-<div class="absolute h-10 bg-primary border-2 border-white flex items-center px-3 left-[35%] w-[18%] cursor-pointer shadow-[4px_4px_0px_rgba(255,255,255,0.2)]">
-<span class="text-[10px] font-mono text-black truncate pointer-events-none font-black uppercase tracking-wider">"I always knew..."</span>
-<div class="absolute right-0 top-0 bottom-0 w-2 bg-black/20 cursor-ew-resize hover:bg-black/50"></div>
-</div>
-</div>
-<div class="flex-1 border-b border-border-color relative flex items-center hover:bg-surface-light transition-colors bg-surface">
-<div class="absolute left-0 top-0 bottom-0 w-12 bg-black flex items-center justify-center border-r border-border-color z-10 shrink-0">
-<span class="text-white font-black text-sm">B</span>
-</div>
-<div class="absolute h-10 bg-black/80 border-2 border-dashed border-white flex items-center px-3 left-[10%] w-[8%] cursor-pointer hover:bg-surface-light transition-colors">
-<span class="text-[10px] font-mono text-white truncate pointer-events-none uppercase tracking-wider">City Estab.</span>
-</div>
-<div class="absolute h-10 bg-black/80 border-2 border-dashed border-white flex items-center px-3 left-[55%] w-[15%] cursor-pointer hover:bg-surface-light transition-colors">
-<span class="text-[10px] font-mono text-white truncate pointer-events-none uppercase tracking-wider">Traffic Pan</span>
+<p class="text-primary flex items-center gap-2 pt-4">
+<span>root@nebula:~$</span>
+<span class="text-slate-100">cat system_status.log</span>
+</p>
+<p class="text-primary/80">[INFO] Connection established via secure protocol...</p>
+<p class="text-primary/80">[WARN] Latency detected in sector 7-G</p>
+<p class="text-primary flex items-center gap-1">
+<span>root@nebula:~$</span>
+<span class="w-2.5 h-5 bg-primary animate-pulse inline-block align-middle"></span>
+</p>
 </div>
 </div>
-<div class="flex-1 relative flex items-center hover:bg-surface-light transition-colors bg-surface">
-<div class="absolute left-0 top-0 bottom-0 w-12 bg-black flex items-center justify-center border-r border-border-color z-10 shrink-0">
-<span class="text-white font-black text-sm">I</span>
 </div>
-<div class="absolute h-10 bg-surface border-2 border-dotted border-white flex items-center px-3 left-[80%] w-[10%] cursor-pointer hover:bg-surface-light transition-colors">
-<span class="text-[10px] font-mono text-white truncate pointer-events-none uppercase tracking-wider">Key Theme</span>
-</div>
+<div class="mt-8 flex gap-4">
+<button class="flex-1 bg-primary text-terminal-black font-bold py-3 rounded mono-text uppercase hover:bg-primary/90 transition-colors">Apply Changes</button>
+<button class="flex-1 border border-primary/40 text-primary font-bold py-3 rounded mono-text uppercase hover:bg-primary/5 transition-colors">Discard</button>
 </div>
 </div>
 </div>
 </section>
-<aside class="w-full md:w-96 border-l border-border-color bg-background-dark flex flex-col shrink-0 overflow-hidden">
-<div class="p-4 border-b border-border-color flex justify-between items-center bg-surface">
-<h3 class="text-xs font-black uppercase tracking-widest text-white flex items-center gap-2">
-<span class="material-symbols-outlined text-[18px]">list_alt</span>
-          Event Manifest
-        </h3>
-<span class="text-xs font-mono font-bold bg-white text-black px-2 py-1">4 items</span>
 </div>
-<div class="flex-1 overflow-y-auto p-4 flex flex-col gap-3">
-<div class="p-4 border border-border-color hover:border-white transition-colors flex flex-col gap-2 group cursor-pointer bg-surface">
-<div class="flex items-center justify-between">
-<div class="flex items-center gap-3">
-<div class="size-3 border border-white"></div>
-<span class="text-xs font-mono font-bold text-text-muted group-hover:text-white transition-colors">00:00:45:10</span>
-</div>
-<span class="text-[10px] uppercase font-black text-white border border-dashed border-white px-2 py-0.5">B-Roll</span>
-</div>
-<p class="text-sm text-text-muted mt-1 group-hover:text-white transition-colors">City Establishing shot.</p>
-</div>
-<div class="p-4 border border-border-color hover:border-white transition-colors flex flex-col gap-2 group cursor-pointer bg-surface">
-<div class="flex items-center justify-between">
-<div class="flex items-center gap-3">
-<div class="size-3 bg-white"></div>
-<span class="text-xs font-mono font-bold text-text-muted group-hover:text-white transition-colors">00:01:10:05</span>
-</div>
-<span class="text-[10px] uppercase font-black text-white border border-white px-2 py-0.5">Quote</span>
-</div>
-<p class="text-sm text-text-muted mt-1 italic group-hover:text-white transition-colors">"It was a different time back then..."</p>
-</div>
-<div class="p-4 border-2 border-primary bg-surface-light flex flex-col gap-2 relative shadow-sharp-primary">
-<div class="flex items-center justify-between">
-<div class="flex items-center gap-3">
-<div class="size-3 bg-primary animate-pulse"></div>
-<span class="text-xs font-mono font-black text-primary">00:01:23:14</span>
-</div>
-<span class="text-[10px] uppercase font-black text-black bg-primary px-2 py-0.5">Quote</span>
-</div>
-<p class="text-sm text-white font-medium mt-1">"I always knew I wanted to build something."</p>
-<div class="mt-2">
-<input class="w-full bg-black border border-border-color text-xs px-3 py-2 text-white placeholder-text-muted focus:outline-none focus:border-primary font-mono" placeholder="Add notes... (Enter to save)" type="text" value="Crucial moment for narrative arc."/>
-</div>
-</div>
-<div class="p-4 border border-border-color hover:border-white transition-colors flex flex-col gap-2 group cursor-pointer bg-surface opacity-50">
-<div class="flex items-center justify-between">
-<div class="flex items-center gap-3">
-<div class="size-3 border border-dotted border-white"></div>
-<span class="text-xs font-mono font-bold text-text-muted group-hover:text-white transition-colors">00:04:12:20</span>
-</div>
-<span class="text-[10px] uppercase font-black text-white border border-dotted border-white px-2 py-0.5">Insight</span>
-</div>
-<p class="text-sm text-text-muted mt-1 group-hover:text-white transition-colors">Key realization about the market.</p>
-</div>
-</div>
-<div class="p-4 border-t border-border-color bg-surface">
-<div class="flex items-center gap-2 text-xs font-bold uppercase text-text-muted mb-2 tracking-wide">
-<span class="material-symbols-outlined text-[14px]">keyboard</span>
-<span>Press <b>[Tag Key]</b> to log at playhead</span>
-</div>
-</div>
-</aside>
 </main>
-
+</div>
+<footer class="border-t border-primary/10 bg-panel-dark px-6 py-2 flex items-center justify-between">
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="text-[10px] mono-text text-primary">STATUS: SYNCED</span>
+</div>
+<span class="text-[10px] mono-text text-slate-500 uppercase">Buffer: UTF-8</span>
+<span class="text-[10px] mono-text text-slate-500 uppercase">Env: Production</span>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-[10px] mono-text text-slate-500">v2.4.0-STABLE</span>
+<span class="material-symbols-outlined text-sm text-slate-500">terminal</span>
+</div>
+</footer>
 </body></html>
